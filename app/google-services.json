@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "641866817484",
+    "project_id": "asa349-vpn-simple-fast",
+    "storage_bucket": "asa349-vpn-simple-fast.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:641866817484:android:50a6cfe0b392bb40058769",
+        "android_client_info": {
+          "package_name": "com.vpn.unlimitedvpn.proxy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_w8jpQelo9JPZnHXoyyoBVVzSNzRlxUs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

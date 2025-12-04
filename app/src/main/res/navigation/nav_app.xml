@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph_app"
+    app:startDestination="@id/mainFragment">
+
+    <fragment
+        android:id="@+id/mainFragment"
+        android:name="com.vpn.unlimitedvpn.proxy.presentations.feature.main.MainFragment"
+        android:label="MainFragment"
+        tools:layout="@layout/fragment_main">
+        <action
+            android:id="@+id/action_mainFragment_to_serverLocationFragment"
+            app:destination="@id/serverLocationFragment"
+            app:enterAnim="@anim/fade_slide_in_left"
+            app:exitAnim="@anim/fade_slide_out_right"
+            app:popEnterAnim="@anim/fade_slide_in_left"
+            app:popExitAnim="@anim/fade_slide_out_right" />
+        <action
+            android:id="@+id/action_mainFragment_to_summaryFragment"
+            app:destination="@id/summaryFragment"
+            app:enterAnim="@anim/fade_slide_in_left"
+            app:exitAnim="@anim/fade_slide_out_right"
+            app:popEnterAnim="@anim/fade_slide_in_left"
+            app:popExitAnim="@anim/fade_slide_out_right"/>
+        <action
+            android:id="@+id/action_mainFragment_to_connectSuccessfulFragment"
+            app:destination="@id/connectSuccessfulFragment"
+            app:enterAnim="@anim/fade_slide_in_left"
+            app:exitAnim="@anim/fade_slide_out_right"
+            app:popEnterAnim="@anim/fade_slide_in_left"
+            app:popExitAnim="@anim/fade_slide_out_right"/>
+        <action
+            android:id="@+id/action_mainFragment_to_settingFragment"
+            app:destination="@id/settingFragment"
+            app:enterAnim="@anim/fade_slide_in_left"
+            app:exitAnim="@anim/fade_slide_out_right"
+            app:popEnterAnim="@anim/fade_slide_in_left"
+            app:popExitAnim="@anim/fade_slide_out_right"/>
+        <action
+            android:id="@+id/action_mainFragment_to_connectFailFragment"
+            app:destination="@id/connectFailFragment"
+            app:enterAnim="@anim/fade_slide_in_left"
+            app:exitAnim="@anim/fade_slide_out_right"
+            app:popEnterAnim="@anim/fade_slide_in_left"
+            app:popExitAnim="@anim/fade_slide_out_right"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/languageFragment"
+        android:name="com.vpn.unlimitedvpn.proxy.presentations.feature.screen_base.language.LanguageFragment"
+        android:label="LanguageFragment"
+        tools:layout="@layout/fragment_language" />
+    <fragment
+        android:id="@+id/serverLocationFragment"
+        android:name="com.vpn.unlimitedvpn.proxy.presentations.feature.server_location.ServerLocationFragment"
+        android:label="ServerLocationFragment"
+        tools:layout="@layout/fragment_server_location" />
+    <fragment
+        android:id="@+id/summaryFragment"
+        android:name="com.vpn.unlimitedvpn.proxy.presentations.feature.summary.SummaryFragment"
+        android:label="SummaryFragment"
+        tools:layout="@layout/fragment_summary" >
+        <argument
+            android:name="serverSelectedInfo"
+            app:argType="com.vpn.unlimitedvpn.proxy.domain.model.SelectedServerInfo" />
+        <argument
+            android:name="timeRunning"
+            app:argType="long" />
+    </fragment>
+    <fragment
+        android:id="@+id/connectSuccessfulFragment"
+        android:name="com.vpn.unlimitedvpn.proxy.presentations.feature.connect_successful.ConnectSuccessfulFragment"
+        android:label="ConnectSuccessfulFragment"
+        tools:layout="@layout/fragment_connect_successful" >
+        <argument
+            android:name="serverSelectedInfo"
+            app:argType="com.vpn.unlimitedvpn.proxy.domain.model.SelectedServerInfo" />
+        <argument
+            android:name="timeRunning"
+            app:argType="long" />
+    </fragment>
+    <fragment
+        android:id="@+id/settingFragment"
+        android:name="com.vpn.unlimitedvpn.proxy.presentations.feature.screen_base.settings.SettingFragment"
+        android:label="SettingFragment"
+        tools:layout="@layout/fragment_settings">
+        <action
+            android:id="@+id/action_settingFragment_to_languageFragment"
+            app:destination="@id/languageFragment"
+            app:enterAnim="@anim/fade_slide_in_left"
+            app:exitAnim="@anim/fade_slide_out_right"
+            app:popEnterAnim="@anim/fade_slide_in_left"
+            app:popExitAnim="@anim/fade_slide_out_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/connectFailFragment"
+        android:name="com.vpn.unlimitedvpn.proxy.presentations.feature.connect_fail.ConnectFailFragment"
+        android:label="ConnectFailFragment"
+        tools:layout="@layout/fragment_connect_fail">
+        <action
+            android:id="@+id/action_connectFailFragment_to_serverLocationFragment"
+            app:destination="@id/serverLocationFragment"
+            app:enterAnim="@anim/fade_slide_in_left"
+            app:exitAnim="@anim/fade_slide_out_right"
+            app:popEnterAnim="@anim/fade_slide_in_left"
+            app:popExitAnim="@anim/fade_slide_out_right"/>
+    </fragment>
+</navigation>

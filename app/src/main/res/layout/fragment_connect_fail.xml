@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:layout_marginBottom="24dp"
+        android:paddingVertical="16dp">
+        <ImageView
+            android:id="@+id/iv_back"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_back_white" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:paddingHorizontal="8dp"
+            android:textColor="@color/white"
+            android:text="@string/connect_fail"
+            android:textSize="24sp"
+            android:fontFamily="@font/lato_bold"
+            android:layout_marginEnd="24dp"/>
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+            <ImageView
+                android:layout_width="296dp"
+                android:layout_height="200dp"
+                android:src="@drawable/img_no_internet"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:text="@string/connect_fail"
+                android:textSize="28sp"
+                android:fontFamily="@font/lato_bold"
+                android:layout_marginBottom="24dp"/>
+
+            <TextView
+                android:id="@+id/tv_reconnect"
+                android:layout_width="match_parent"
+                android:layout_marginHorizontal="16dp"
+                android:layout_height="48dp"
+                android:text="@string/reconnect"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:fontFamily="@font/lato_bold"
+                android:background="@drawable/bg_btn_app_color"
+                android:textSize="15sp"
+                android:layout_marginBottom="16dp"
+                />
+
+            <TextView
+                android:id="@+id/tv_change_location"
+                android:layout_width="match_parent"
+                android:layout_marginHorizontal="16dp"
+                android:layout_height="48dp"
+                android:text="@string/change_location"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:fontFamily="@font/lato_bold"
+                android:background="@drawable/bg_btn_app_color"
+                android:textSize="15sp"
+                android:layout_marginBottom="8dp"
+                />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/fr_ads" />
+</LinearLayout>
