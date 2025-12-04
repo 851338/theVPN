@@ -2,19 +2,10 @@ package com.vpn.unlimitedvpn.proxy.presentations.feature.screen_base.splash
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
-import com.amazic.library.Utils.EventTrackingHelper.native_language
 import com.amazic.library.Utils.NetworkUtil
-import com.amazic.library.ads.admob.Admob
-import com.amazic.library.ads.admob.AdmobApi
-import com.amazic.library.ads.app_open_ads.AppOpenManager
-import com.amazic.library.ads.callback.AppOpenCallback
-import com.amazic.library.ads.callback.InterCallback
-import com.amazic.library.ads.callback.NativeCallback
-import com.amazic.library.ads.splash_ads.AsyncSplash
 import com.amazic.library.update_app.UpdateApplicationManager
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.play.core.appupdate.AppUpdateManager
@@ -22,16 +13,10 @@ import com.google.android.play.core.install.InstallStateUpdatedListener
 import com.google.android.play.core.install.model.InstallStatus
 import com.vpn.unlimitedvpn.proxy.R
 import com.vpn.unlimitedvpn.proxy.base.BaseActivity
-import com.vpn.unlimitedvpn.proxy.constants.Constants
 import com.vpn.unlimitedvpn.proxy.databinding.ActivitySplashBinding
 import com.vpn.unlimitedvpn.proxy.firebase.ads.AdsHelper
-import com.vpn.unlimitedvpn.proxy.firebase.ads.RemoteName
-import com.vpn.unlimitedvpn.proxy.firebase.ads.RemoteName.TURN_OFF_CONFIGS
 import com.vpn.unlimitedvpn.proxy.firebase.event.EventName
-import com.vpn.unlimitedvpn.proxy.presentations.feature.container.ContainerActivity
 import com.vpn.unlimitedvpn.proxy.presentations.feature.screen_base.language_start_new.LanguageStartNewActivity
-import com.vpn.unlimitedvpn.proxy.presentations.feature.screen_base.no_internet.NoInternetActivity
-import com.vpn.unlimitedvpn.proxy.presentations.feature.screen_base.welcome_back.WelcomeBackActivity
 import com.vpn.unlimitedvpn.proxy.utils.SharePrefUtils
 import com.vpn.unlimitedvpn.proxy.widget.launchActivity
 import com.vpn.unlimitedvpn.proxy.widget.logEvent
@@ -60,61 +45,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>(ActivitySplashBinding
 
     private var isHandleAsyncSplash = false
 
-    private val openCallback =
-        object : AppOpenCallback() {
-            override fun onNextAction() {
-                super.onNextAction()
-                startNextScreen()
-            }
-
-            override fun onAdShowedFullScreenContent() {
-                super.onAdShowedFullScreenContent()
-                isShowSplashAds = true
-            }
-
-            override fun onAdImpression() {
-                super.onAdImpression()
-                AppOpenManager.getInstance().appOpenAdSplash = null
-            }
-
-            override fun onAdDismissedFullScreenContent() {
-                super.onAdDismissedFullScreenContent()
-                isCloseSplashAds = true
-            }
-
-            override fun onAdFailedToShowFullScreenContent() {
-                super.onAdFailedToShowFullScreenContent()
-                isCloseSplashAds = true
-            }
-        }
-
-    private val interCallback =
-        object : InterCallback() {
-            override fun onNextAction() {
-                super.onNextAction()
-                startNextScreen()
-            }
-
-            override fun onAdShowedFullScreenContent() {
-                super.onAdShowedFullScreenContent()
-                isShowSplashAds = true
-            }
-
-            override fun onAdImpression() {
-                super.onAdImpression()
-                Admob.getInstance().interstitialAdSplash = null
-            }
-
-            override fun onAdDismissedFullScreenContent() {
-                super.onAdDismissedFullScreenContent()
-                isCloseSplashAds = true
-            }
-
-            override fun onAdFailedToShowFullScreenContent() {
-                super.onAdFailedToShowFullScreenContent()
-                isCloseSplashAds = true
-            }
-        }
 
     private fun startNextScreen() {
         launchActivity(LanguageStartNewActivity::class.java)
@@ -209,90 +139,61 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>(ActivitySplashBinding
 
     private fun handleAsyncSplashJustOnce() {
         if (!isHandleAsyncSplash) { // important
-            AsyncSplash.getInstance().init(
-                activity = this,
-                appOpenCallback = openCallback,
-                interCallback = interCallback,
-                adjustKey = getString(R.string.adjust_key),
-                linkServer = getString(R.string.link_server),
-                appId = getString(R.string.app_id),
-                jsonIdAdsDefault = "",
-            )
-            // Test TechManager
-            AsyncSplash.getInstance().setDebug(true) // Production set to false
-            AsyncSplash.getInstance().setAsyncSplashAds()
-            // AsyncSplash.getInstance().setLoadAndShowIdInterAdSplashAsync() //Nếu request load đồng thời inter_splash va inter_splash_high
-            AsyncSplash.getInstance().setListTurnOffRemoteKeys(TURN_OFF_CONFIGS.toMutableList())
-            // Case without welcome back
-//            AsyncSplash.getInstance().setInitResumeAdsNormal()
-            // Case welcome back above ads resume
-//            AsyncSplash.getInstance().setInitWelcomeBackAboveResumeAds(WelcomeBackActivity::class.java)
-            // Case welcome back below ads resume
-            AsyncSplash.getInstance().setInitWelcomeBackBelowResumeAds(WelcomeBackActivity::class.java)
-            AsyncSplash.getInstance().handleAsync(
-                this,
-                this,
-                lifecycleScope,
-                onAsyncSplashDone = {
-                    preloadANativeMainLanguage()
-                    preloadANativeClickLanguage()
-//                    AdsHelper.turnOffAllAds()
-                },
-                onNoInternetAction = {
-                    launchActivity(
-                        Bundle().apply {
-                            putString(
-                                Constants.IntentKeys.SCREEN,
-                                Constants.IntentKeys.SPLASH_ACTIVITY,
-                            )
-                        },
-                        NoInternetActivity::class.java,
-                    )
-                },
-            )
-            AsyncSplash.getInstance().setOnPrepareLoadInterOpenSplashAds {
-//                AdsHelper.turnOffAllAds()
+//            AsyncSplash.getInstance().init(
+//                activity = this,
+//                appOpenCallback = openCallback,
+//                interCallback = interCallback,
+//                adjustKey = getString(R.string.adjust_key),
+//                linkServer = getString(R.string.link_server),
+//                appId = getString(R.string.app_id),
+//                jsonIdAdsDefault = "",
+//            )
+//            // Test TechManager
+//            AsyncSplash.getInstance().setDebug(true) // Production set to false
+//            AsyncSplash.getInstance().setAsyncSplashAds()
+//            // AsyncSplash.getInstance().setLoadAndShowIdInterAdSplashAsync() //Nếu request load đồng thời inter_splash va inter_splash_high
+//            AsyncSplash.getInstance().setListTurnOffRemoteKeys(TURN_OFF_CONFIGS.toMutableList())
+//            // Case without welcome back
+////            AsyncSplash.getInstance().setInitResumeAdsNormal()
+//            // Case welcome back above ads resume
+////            AsyncSplash.getInstance().setInitWelcomeBackAboveResumeAds(WelcomeBackActivity::class.java)
+//            // Case welcome back below ads resume
+//            AsyncSplash.getInstance().setInitWelcomeBackBelowResumeAds(WelcomeBackActivity::class.java)
+//            AsyncSplash.getInstance().handleAsync(
+//                this,
+//                this,
+//                lifecycleScope,
+//                onAsyncSplashDone = {
+//                    preloadANativeMainLanguage()
+//                    preloadANativeClickLanguage()
+////                    AdsHelper.turnOffAllAds()
+//                },
+//                onNoInternetAction = {
+//                    launchActivity(
+//                        Bundle().apply {
+//                            putString(
+//                                Constants.IntentKeys.SCREEN,
+//                                Constants.IntentKeys.SPLASH_ACTIVITY,
+//                            )
+//                        },
+//                        NoInternetActivity::class.java,
+//                    )
+//                },
+//            )
+//            AsyncSplash.getInstance().setOnPrepareLoadInterOpenSplashAds {
+////                AdsHelper.turnOffAllAds()
+//            }
+
+            // Ads disabled - directly proceed to next screen
+            lifecycleScope.launch {
+                delay(3000) // Wait for splash animation
+                startNextScreen()
             }
+
             isHandleAsyncSplash = true
         }
     }
 
-    private fun preloadANativeMainLanguage() {
-        Admob.getInstance().loadNativeAds(
-            this,
-            AdmobApi.getInstance().getListIDByName(native_language),
-            object : NativeCallback() {
-                override fun onNativeAdLoaded(nativeAd: NativeAd?) {
-                    super.onNativeAdLoaded(nativeAd)
-                    nativeLanguagePreload = nativeAd
-                }
-
-                override fun onAdImpression() {
-                    super.onAdImpression()
-                    isShowNativeLanguagePreloadAtSplash = true
-                }
-            },
-            native_language,
-        )
-    }
-
-    private fun preloadANativeClickLanguage() {
-        Admob.getInstance().loadNativeAds(
-            this,
-            AdmobApi.getInstance().getListIDByName(RemoteName.NATIVE_CLICK),
-            object : NativeCallback() {
-                override fun onNativeAdLoaded(nativeAd: NativeAd?) {
-                    super.onNativeAdLoaded(nativeAd)
-                    nativeLanguageClickPreload = nativeAd
-                }
-
-                override fun onAdImpression() {
-                    super.onAdImpression()
-                    isShowNativeClickLanguagePreloadAtSplash = true
-                }
-            }, RemoteName.NATIVE_CLICK
-        )
-    }
 
     override fun dataCollect() {
 
@@ -301,7 +202,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>(ActivitySplashBinding
     override fun onResume() {
         super.onResume()
         AdsHelper.disableResume(this)
-        AsyncSplash.getInstance().checkShowSplashWhenFail()
+//        AsyncSplash.getInstance().checkShowSplashWhenFail()
     }
 
     override fun handleOnBackPressed() {

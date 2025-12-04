@@ -26,9 +26,10 @@ object AdsHelper {
     }
 
     fun enableResume(activity: Activity) {
-        if (Admob.getInstance().checkCondition(activity, RESUME_WB)) {
-            AppOpenManager.getInstance().enableAppResumeWithActivity(activity.javaClass)
-        }
+//        if (Admob.getInstance().checkCondition(activity, RESUME_WB)) {
+//            AppOpenManager.getInstance().enableAppResumeWithActivity(activity.javaClass)
+//        }
+        // Ads disabled - resume ads are disabled
     }
 
     fun loadNativeItem(
@@ -39,21 +40,25 @@ object AdsHelper {
         @LayoutRes idLayoutNative: Int,
         onNativeAdLoaded: () -> Unit
     ): NativeManager {
-        frAds.visible()
-        val nativeBuilder = NativeBuilder(activity, frAds, idLayoutShimmer, idLayoutNative, idLayoutNative, true)
-        nativeBuilder.listIdAdMain = AdmobApi.getInstance().getListIDByName(keyRemote)
-        nativeBuilder.listIdAdSecondary = AdmobApi.getInstance().getListIDByName(keyRemote)
+//        frAds.visible()
+//        val nativeBuilder = NativeBuilder(activity, frAds, idLayoutShimmer, idLayoutNative, idLayoutNative, true)
+//        nativeBuilder.listIdAdMain = AdmobApi.getInstance().getListIDByName(keyRemote)
+//        nativeBuilder.listIdAdSecondary = AdmobApi.getInstance().getListIDByName(keyRemote)
+//
+//        return NativeManager(activity, activity, nativeBuilder, keyRemote).apply {
+//            setIntervalReloadNative(RemoteConfigHelper.getInstance().get_config_long(activity, RemoteName.INTERVAL_RELOAD_NATIVE) * 1000)
+//            setAlwaysReloadOnResume(true)
+//            object : NativeCallback() {
+//                override fun onNativeAdLoaded(nativeAd: NativeAd?) {
+//                    super.onNativeAdLoaded(nativeAd)
+//                    onNativeAdLoaded()
+//                }
+//            }
+//        }
 
-        return NativeManager(activity, activity, nativeBuilder, keyRemote).apply {
-            setIntervalReloadNative(RemoteConfigHelper.getInstance().get_config_long(activity, RemoteName.INTERVAL_RELOAD_NATIVE) * 1000)
-            setAlwaysReloadOnResume(true)
-            object : NativeCallback() {
-                override fun onNativeAdLoaded(nativeAd: NativeAd?) {
-                    super.onNativeAdLoaded(nativeAd)
-                    onNativeAdLoaded()
-                }
-            }
-        }
+        // Ads disabled - return a dummy NativeManager
+        val nativeBuilder = NativeBuilder(activity, frAds, idLayoutShimmer, idLayoutNative, idLayoutNative, true)
+        return NativeManager(activity, activity, nativeBuilder, keyRemote)
     }
 
 }

@@ -4,11 +4,9 @@ import android.os.Build
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.vpn.unlimitedvpn.proxy.R
 import com.vpn.unlimitedvpn.proxy.base.BaseActivity
 import com.vpn.unlimitedvpn.proxy.constants.Constants
 import com.vpn.unlimitedvpn.proxy.databinding.ActivityPermissionBinding
-import com.vpn.unlimitedvpn.proxy.firebase.ads.RemoteName.NATIVE_PERMISSION
 import com.vpn.unlimitedvpn.proxy.firebase.event.EventName
 import com.vpn.unlimitedvpn.proxy.presentations.components.dialogs.WarningPermissionDialogFragment
 import com.vpn.unlimitedvpn.proxy.presentations.feature.container.ContainerActivity
@@ -29,14 +27,15 @@ class PermissionActivity : BaseActivity<ActivityPermissionBinding>(ActivityPermi
 
     override fun initView() {
         logEvent(EventName.permission_open)
-        loadNative(
-            remoteKey = NATIVE_PERMISSION,
-            remoteKeySecondary = NATIVE_PERMISSION,
-            adsKeyMain = NATIVE_PERMISSION,
-            adsKeySecondary = NATIVE_PERMISSION,
-            idLayoutNative = R.layout.ads_native_large_button_above,
-            idLayoutShimmer = R.layout.ads_shimmer_large_button_above
-        )
+        // Ads disabled
+        // loadNative(
+        //     remoteKey = NATIVE_PERMISSION,
+        //     remoteKeySecondary = NATIVE_PERMISSION,
+        //     adsKeyMain = NATIVE_PERMISSION,
+        //     adsKeySecondary = NATIVE_PERMISSION,
+        //     idLayoutNative = R.layout.ads_native_large_button_above,
+        //     idLayoutShimmer = R.layout.ads_shimmer_large_button_above
+        // )
 
         binding.ivSwitch.setOnCheckedChangeListener { _, isChecked ->
             logEvent(EventName.permission_allow_click)

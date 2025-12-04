@@ -74,25 +74,26 @@ class LanguageStartActivity : BaseActivity<ActivityLanguageStartBinding>(Activit
             logEvent(EventName.language_fo_open + "_" + sharePref.countOpenApp)
         }
 
-        Admob.getInstance().loadBannerAds(
-            this,
-            AdmobApi.getInstance().getListIDByName(RemoteName.BANNER_SETTING),
-            binding.bannerSetting,
-            object : BannerCallback() {},
-            {},
-            RemoteName.BANNER_SETTING
-        )
+        // Ads disabled
+        // Admob.getInstance().loadBannerAds(
+        //     this,
+        //     AdmobApi.getInstance().getListIDByName(RemoteName.BANNER_SETTING),
+        //     binding.bannerSetting,
+        //     object : BannerCallback() {},
+        //     {},
+        //     RemoteName.BANNER_SETTING
+        // )
 
-        val nativeManager = loadNative(
-            NATIVE_LANG,
-            NATIVE_LANG_2,
-            NATIVE_LANG,
-            NATIVE_LANG_2,
-            R.layout.ads_native_large_button_above,
-            R.layout.ads_shimmer_large_button_above,
-        )
+        // val nativeManager = loadNative(
+        //     NATIVE_LANG,
+        //     NATIVE_LANG_2,
+        //     NATIVE_LANG,
+        //     NATIVE_LANG_2,
+        //     R.layout.ads_native_large_button_above,
+        //     R.layout.ads_shimmer_large_button_above,
+        // )
 
-        preloadANativeMainIntro()
+        // preloadANativeMainIntro()
 
         viewModel.initListLanguage()
 
@@ -108,9 +109,10 @@ class LanguageStartActivity : BaseActivity<ActivityLanguageStartBinding>(Activit
             if (sharePref.countOpenApp <= 10 && !isSelectedLanguage) {
                 logEvent(EventName.language_fo_choose + "_" + sharePref.countOpenApp)
             }
-            if(!isSelectedLanguage){
-                nativeManager?.reloadAdNow()
-            }
+            // Ads disabled
+            // if(!isSelectedLanguage){
+            //     nativeManager?.reloadAdNow()
+            // }
             isSelectedLanguage = true
             SystemUtils.setLocale(this)
             isoLanguage = it.isoLanguage
@@ -194,21 +196,22 @@ class LanguageStartActivity : BaseActivity<ActivityLanguageStartBinding>(Activit
     }
 
     private fun preloadANativeMainIntro() {
-        Admob.getInstance().loadNativeAds(
-            this,
-            AdmobApi.getInstance().getListIDByName(RemoteName.NATIVE_INTRO),
-            object : NativeCallback() {
-                override fun onNativeAdLoaded(nativeAd: NativeAd?) {
-                    super.onNativeAdLoaded(nativeAd)
-                    nativeIntroPreload = nativeAd
-                }
-
-                override fun onAdImpression() {
-                    super.onAdImpression()
-                    isShowNativeIntroPreloadAtSplash = true
-                }
-            }, RemoteName.NATIVE_INTRO
-        )
+        // Ads disabled
+        // Admob.getInstance().loadNativeAds(
+        //     this,
+        //     AdmobApi.getInstance().getListIDByName(RemoteName.NATIVE_INTRO),
+        //     object : NativeCallback() {
+        //         override fun onNativeAdLoaded(nativeAd: NativeAd?) {
+        //             super.onNativeAdLoaded(nativeAd)
+        //             nativeIntroPreload = nativeAd
+        //         }
+        //
+        //         override fun onAdImpression() {
+        //             super.onAdImpression()
+        //             isShowNativeIntroPreloadAtSplash = true
+        //         }
+        //     }, RemoteName.NATIVE_INTRO
+        // )
     }
 
     override fun onResume() {

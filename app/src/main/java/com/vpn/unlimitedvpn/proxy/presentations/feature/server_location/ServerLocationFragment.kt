@@ -108,7 +108,8 @@ class ServerLocationFragment: BaseFragment<FragmentServerLocationBinding>(
 
     override fun setupView() {
         logEvent(EventName.server_location_view)
-        loadNativeAll()
+        // Ads disabled
+        // loadNativeAll()
 
         viewModel.updateSearchQuery("")
 

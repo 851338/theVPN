@@ -20,7 +20,8 @@ class SummaryFragment: BaseFragment<FragmentSummaryBinding>(FragmentSummaryBindi
     }
 
     override fun setupView() {
-        loadNativeAll()
+        // Ads disabled
+        // loadNativeAll()
 
         loadImage(binding.ivFlag, args.serverSelectedInfo.flagUrl)
         binding.tvName.text = args.serverSelectedInfo.countryLong

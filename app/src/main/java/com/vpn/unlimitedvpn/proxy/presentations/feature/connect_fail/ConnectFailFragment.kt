@@ -28,7 +28,8 @@ class ConnectFailFragment: BaseFragment<FragmentConnectFailBinding>(FragmentConn
 
     override fun setupView() {
         logEvent(EventName.connect_fail_view)
-        loadNativeAll()
+        // Ads disabled
+        // loadNativeAll()
 
         binding.apply {
             ivBack.tap {
@@ -48,9 +49,10 @@ class ConnectFailFragment: BaseFragment<FragmentConnectFailBinding>(FragmentConn
                     is ServerLocationUiState.Success -> {
                         uiState.selectedServerInfo?.let {
                             startVpnService(it)
-                            loadAndShowInterAll {
+                            // Ads disabled - directly execute callback
+                            // loadAndShowInterAll {
                                 popBackStack()
-                            }
+                            // }
                         } ?: toast(getString(R.string.cannot_get_server))
                     }
 

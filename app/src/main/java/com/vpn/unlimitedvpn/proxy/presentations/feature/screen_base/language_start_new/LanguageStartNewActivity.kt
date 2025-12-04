@@ -192,21 +192,22 @@ class LanguageStartNewActivity : BaseActivity<ActivityLanguageStartNewBinding>(
     }
 
     private fun preloadANativeMainIntro() {
-        Admob.getInstance().loadNativeAds(
-            this,
-            AdmobApi.getInstance().getListIDByName(RemoteName.NATIVE_INTRO),
-            object : NativeCallback() {
-                override fun onNativeAdLoaded(nativeAd: NativeAd?) {
-                    super.onNativeAdLoaded(nativeAd)
-                    nativeIntroPreload = nativeAd
-                }
-
-                override fun onAdImpression() {
-                    super.onAdImpression()
-                    isShowNativeIntroPreloadAtSplash = true
-                }
-            }, RemoteName.NATIVE_INTRO
-        )
+        // Ads disabled
+        // Admob.getInstance().loadNativeAds(
+        //     this,
+        //     AdmobApi.getInstance().getListIDByName(RemoteName.NATIVE_INTRO),
+        //     object : NativeCallback() {
+        //         override fun onNativeAdLoaded(nativeAd: NativeAd?) {
+        //             super.onNativeAdLoaded(nativeAd)
+        //             nativeIntroPreload = nativeAd
+        //         }
+        //
+        //         override fun onAdImpression() {
+        //             super.onAdImpression()
+        //             isShowNativeIntroPreloadAtSplash = true
+        //         }
+        //     }, RemoteName.NATIVE_INTRO
+        // )
     }
 
     override fun onPause() {

@@ -32,7 +32,8 @@ class ConnectSuccessfulFragment: BaseFragment<FragmentConnectSuccessfulBinding>(
 
     override fun setupView() {
         logEvent(EventName.connect_success_view)
-        loadNativeAll()
+        // Ads disabled
+        // loadNativeAll()
 
         loadImage(binding.ivFlag, args.serverSelectedInfo.flagUrl)
         binding.tvName.text = args.serverSelectedInfo.countryLong

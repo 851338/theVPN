@@ -199,25 +199,27 @@ abstract class BaseActivity<VB : ViewBinding>(
         idNativeMeta: Int = idLayoutNative,
         isAlwaysReloadOnResume: Boolean = true,
     ): NativeManager? {
-        val frAds = findViewById<FrameLayout>(R.id.fr_ads)
-        if (frAds != null) {
-            val nativeBuilder = NativeBuilder(this, frAds, idLayoutShimmer, idLayoutNative, idNativeMeta, true)
-            nativeBuilder.setListIdAdMain(AdmobApi.getInstance().getListIDByName(adsKeyMain))
-            // set secondary list id ads if load double native
-            nativeBuilder.setListIdAdSecondary(AdmobApi.getInstance().getListIDByName(adsKeySecondary))
-            // set backup list id ads if need load backup ads when loading ads fail
-//            nativeBuilder.setListIdAdBackup(AdmobApi.getInstance().getListIDByName(adsKeyBackup))
-            val nativeManager = NativeManager(this, this, nativeBuilder, remoteKey, remoteKeySecondary)
-//            nativeManager.remoteKeyBackup = adsKeyBackup
-            nativeManager.timeOutCallAds = 12000
-            nativeManager.setIntervalReloadNative(
-                RemoteConfigHelper.getInstance().get_config_long(this, RemoteConfigHelper.interval_reload_native) * 1000,
-            )
-            nativeManager.setAlwaysReloadOnResume(isAlwaysReloadOnResume)
-            return nativeManager
-        } else {
-            return null
-        }
+//        val frAds = findViewById<FrameLayout>(R.id.fr_ads)
+//        if (frAds != null) {
+//            val nativeBuilder = NativeBuilder(this, frAds, idLayoutShimmer, idLayoutNative, idNativeMeta, true)
+//            nativeBuilder.setListIdAdMain(AdmobApi.getInstance().getListIDByName(adsKeyMain))
+//            // set secondary list id ads if load double native
+//            nativeBuilder.setListIdAdSecondary(AdmobApi.getInstance().getListIDByName(adsKeySecondary))
+//            // set backup list id ads if need load backup ads when loading ads fail
+////            nativeBuilder.setListIdAdBackup(AdmobApi.getInstance().getListIDByName(adsKeyBackup))
+//            val nativeManager = NativeManager(this, this, nativeBuilder, remoteKey, remoteKeySecondary)
+////            nativeManager.remoteKeyBackup = adsKeyBackup
+//            nativeManager.timeOutCallAds = 12000
+//            nativeManager.setIntervalReloadNative(
+//                RemoteConfigHelper.getInstance().get_config_long(this, RemoteConfigHelper.interval_reload_native) * 1000,
+//            )
+//            nativeManager.setAlwaysReloadOnResume(isAlwaysReloadOnResume)
+//            return nativeManager
+//        } else {
+//            return null
+//        }
+        // Ads disabled
+        return null
     }
 
     protected fun loadAndShowInter(
@@ -225,45 +227,51 @@ abstract class BaseActivity<VB : ViewBinding>(
         remoteKey: String,
         onNextAction: () -> Unit,
     ) {
-        InterManager.loadAndShowInterAds(
-            this,
-            adsKey,
-            remoteKey,
-            object : InterCallback() {
-                override fun onNextAction() {
-                    super.onNextAction()
-                    onNextAction.invoke()
-                }
-            },
-        )
+//        InterManager.loadAndShowInterAds(
+//            this,
+//            adsKey,
+//            remoteKey,
+//            object : InterCallback() {
+//                override fun onNextAction() {
+//                    super.onNextAction()
+//                    onNextAction.invoke()
+//                }
+//            },
+//        )
+        // Ads disabled - directly proceed to next action
+        onNextAction.invoke()
     }
 
     protected fun loadAndShowInter(
         adsKey: String,
         onNextAction: () -> Unit,
     ) {
-        InterManager.loadAndShowInterAds(
-            this,
-            adsKey,
-            adsKey,
-            object : InterCallback() {
-                override fun onNextAction() {
-                    super.onNextAction()
-                    onNextAction.invoke()
-                }
-            },
-        )
+//        InterManager.loadAndShowInterAds(
+//            this,
+//            adsKey,
+//            adsKey,
+//            object : InterCallback() {
+//                override fun onNextAction() {
+//                    super.onNextAction()
+//                    onNextAction.invoke()
+//                }
+//            },
+//        )
+        // Ads disabled - directly proceed to next action
+        onNextAction.invoke()
     }
 
     protected fun loadReward(adsKey: String?) {
-        RewardManager.loadRewardAds(this, adsKey, adsKey)
+//        RewardManager.loadRewardAds(this, adsKey, adsKey)
+        // Ads disabled
     }
 
     protected fun loadReward(
         adsKey: String?,
         remoteKey: String?,
     ) {
-        RewardManager.loadRewardAds(this, adsKey, remoteKey)
+//        RewardManager.loadRewardAds(this, adsKey, remoteKey)
+        // Ads disabled
     }
 
     protected fun showReward(
@@ -271,18 +279,20 @@ abstract class BaseActivity<VB : ViewBinding>(
         isReloadAds: Boolean,
         onNextAction: () -> Unit,
     ) {
-        RewardManager.showRewardAds(
-            this,
-            adsKey,
-            adsKey,
-            object : RewardedCallback() {
-                override fun onNextAction() {
-                    super.onNextAction()
-                    onNextAction()
-                }
-            },
-            isReloadAds,
-        )
+//        RewardManager.showRewardAds(
+//            this,
+//            adsKey,
+//            adsKey,
+//            object : RewardedCallback() {
+//                override fun onNextAction() {
+//                    super.onNextAction()
+//                    onNextAction()
+//                }
+//            },
+//            isReloadAds,
+//        )
+        // Ads disabled - directly proceed to next action
+        onNextAction()
     }
 
     protected fun showReward(
@@ -291,63 +301,70 @@ abstract class BaseActivity<VB : ViewBinding>(
         isReloadAds: Boolean,
         onNextAction: () -> Unit,
     ) {
-        RewardManager.showRewardAds(
-            this,
-            adsKey,
-            remoteKey,
-            object : RewardedCallback() {
-                override fun onNextAction() {
-                    super.onNextAction()
-                    onNextAction()
-                }
-            },
-            isReloadAds,
-        )
+//        RewardManager.showRewardAds(
+//            this,
+//            adsKey,
+//            remoteKey,
+//            object : RewardedCallback() {
+//                override fun onNextAction() {
+//                    super.onNextAction()
+//                    onNextAction()
+//                }
+//            },
+//            isReloadAds,
+//        )
+        // Ads disabled - directly proceed to next action
+        onNextAction()
     }
 
     protected fun loadNativeAll(): NativeManager? {
-        val frAds = binding.root.findViewById<FrameLayout>(R.id.fr_ads)
-        if (frAds != null) {
-            val nativeBuilder = NativeBuilder(this, frAds, R.layout.ads_shimmer_large_button_above, R.layout.ads_native_large_button_above,R.layout.ads_native_large_button_above, true)
-            nativeBuilder.setListIdAdMain(AdmobApi.getInstance().getListIDByName(NATIVE_ALL))
-            nativeBuilder.setListIdAdSecondary(AdmobApi.getInstance().getListIDByName(NATIVE_ALL))
-            val nativeManager = NativeManager(this, this, nativeBuilder, NATIVE_ALL, NATIVE_ALL)
-            nativeManager.timeOutCallAds = 12000
-            nativeManager.setIntervalReloadNative(
-                RemoteConfigHelper.getInstance().get_config_long(this, RemoteConfigHelper.interval_reload_native) * 1000,
-            )
-            nativeManager.setAlwaysReloadOnResume(true)
-            return nativeManager
-        } else {
-            return null
-        }
+//        val frAds = binding.root.findViewById<FrameLayout>(R.id.fr_ads)
+//        if (frAds != null) {
+//            val nativeBuilder = NativeBuilder(this, frAds, R.layout.ads_shimmer_large_button_above, R.layout.ads_native_large_button_above,R.layout.ads_native_large_button_above, true)
+//            nativeBuilder.setListIdAdMain(AdmobApi.getInstance().getListIDByName(NATIVE_ALL))
+//            nativeBuilder.setListIdAdSecondary(AdmobApi.getInstance().getListIDByName(NATIVE_ALL))
+//            val nativeManager = NativeManager(this, this, nativeBuilder, NATIVE_ALL, NATIVE_ALL)
+//            nativeManager.timeOutCallAds = 12000
+//            nativeManager.setIntervalReloadNative(
+//                RemoteConfigHelper.getInstance().get_config_long(this, RemoteConfigHelper.interval_reload_native) * 1000,
+//            )
+//            nativeManager.setAlwaysReloadOnResume(true)
+//            return nativeManager
+//        } else {
+//            return null
+//        }
+        // Ads disabled
+        return null
     }
 
     protected fun loadAndShowInterAll(
         onNextAction: () -> Unit,
     ) {
-        InterManager.loadAndShowInterAds(
-            this,
-            INTER_ALL,
-            INTER_ALL,
-            object : InterCallback() {
-                override fun onNextAction() {
-                    super.onNextAction()
-                    onNextAction.invoke()
-                }
-
-                override fun onAdFailedToShowFullScreenContent() {
-                    super.onAdFailedToShowFullScreenContent()
-                    setIntervalInterAll(adsKey = INTER_ALL)
-                }
-
-                override fun onAdDismissedFullScreenContent() {
-                    super.onAdDismissedFullScreenContent()
-                    setIntervalInterAll(adsKey = INTER_ALL)
-                }
-            },
-        )
+//        InterManager.loadAndShowInterAds(
+//            this,
+//            INTER_ALL,
+//            INTER_ALL,
+//            object : InterCallback() {
+//                override fun onNextAction() {
+//                    super.onNextAction()
+//                    onNextAction.invoke()
+//                }
+//
+//                override fun onAdFailedToShowFullScreenContent() {
+//                    super.onAdFailedToShowFullScreenContent()
+//                    setIntervalInterAll(adsKey = INTER_ALL)
+//                }
+//
+//                override fun onAdDismissedFullScreenContent() {
+//                    super.onAdDismissedFullScreenContent()
+//                    setIntervalInterAll(adsKey = INTER_ALL)
+//                }
+//            },
+//        )
+        // Ads disabled - directly proceed to next action
+        onNextAction.invoke()
     }
+
 
     private fun setIntervalInterAll(adsKey: String) {
         val intervalInterAll = RemoteConfigHelper.getInstance().get_config_long(this, RemoteName.INTERVAL_INTER_ALL)

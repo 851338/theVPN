@@ -17,14 +17,14 @@ class WelcomeActivity: BaseActivity<ActivityWelcomeBinding>(ActivityWelcomeBindi
     lateinit var sharePref: SharePrefUtils
 
     override fun initView() {
-        loadNative(
-            remoteKey = NATIVE_PERMISSION,
-            remoteKeySecondary = NATIVE_PERMISSION,
-            adsKeyMain = NATIVE_PERMISSION,
-            adsKeySecondary = NATIVE_PERMISSION,
-            idLayoutNative = R.layout.ads_native_large_button_above,
-            idLayoutShimmer = R.layout.ads_shimmer_large_button_above
-        )
+//        loadNative(
+//            remoteKey = NATIVE_PERMISSION,
+//            remoteKeySecondary = NATIVE_PERMISSION,
+//            adsKeyMain = NATIVE_PERMISSION,
+//            adsKeySecondary = NATIVE_PERMISSION,
+//            idLayoutNative = R.layout.ads_native_large_button_above,
+//            idLayoutShimmer = R.layout.ads_shimmer_large_button_above
+//        )
 
         binding.tvContinue.tap {
             sharePref.isPassPermission = true

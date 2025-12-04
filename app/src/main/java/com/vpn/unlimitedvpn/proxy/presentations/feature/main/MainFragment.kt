@@ -206,7 +206,8 @@ class MainFragment : BaseFragment<FragmentMainBinding>(FragmentMainBinding::infl
     }
 
     override fun setupView() {
-        loadNativeAll()
+        // Ads disabled
+        // loadNativeAll()
 
         setStateVpn(OpenVPNService.status ?: DISCONNECTED)
         binding.apply {
@@ -416,9 +417,10 @@ class MainFragment : BaseFragment<FragmentMainBinding>(FragmentMainBinding::infl
 
     private fun goToSelectServerLocation() {
         logEvent(EventName.server_location_click)
-        loadAndShowInterAll {
+        // Ads disabled - directly execute callback
+        // loadAndShowInterAll {
             safeNavigate(MainFragmentDirections.actionMainFragmentToServerLocationFragment())
-        }
+        // }
     }
 
     private fun goToSetting() {
